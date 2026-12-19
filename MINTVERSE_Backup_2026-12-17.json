@@ -1,0 +1,128 @@
+{
+  "source": "MINTVERSE",
+  "backupDate": "2026-12-16T18:07:38.690Z",
+  "appVersion": "0.1.0",
+  "schemaVersion": 1,
+  "data": {
+    "transactions": [
+      {
+        "id": "original-expense-3500",
+        "type": "expense",
+        "name": "測試大額支出",
+        "amount": 3500,
+        "category": "餐飲",
+        "date": "2026-12-16",
+        "note": ""
+      }
+    ],
+    "budget": {
+      "monthlyTotal": 0,
+      "categories": []
+    },
+    "savingsGoals": [],
+    "buyingEvaluations": [],
+    "questState": {
+      "xp": 0,
+      "claimed": [],
+      "claims": {},
+      "unlocked": [
+        "firstStep"
+      ],
+      "bestStreak": 1
+    },
+    "questActivity": {},
+    "mintySettings": {
+      "enabled": true,
+      "autonomous": true,
+      "animations": true,
+      "frequency": "normal",
+      "sound": false,
+      "testMode": true
+    },
+    "mintyBehavior": {
+      "lastAutonomousAt": 1797444408578,
+      "lastGreetingAt": 1797444445059,
+      "recentMessages": [
+        "今天花園看起來很平靜呢～",
+        "我在這裡偷偷幫你看著錢包 😎",
+        "購物車又在誘惑你了齁？",
+        "欸，今天有沒有乖乖記帳？",
+        "欸，今天有沒有乖乖記帳？"
+      ]
+    },
+    "mintyLastEvent": "transaction:large:original-expense-3500",
+    "mintyPersonalityRecent": null
+  },
+  "storage": {
+    "mintverse.minty.last-event": "transaction:large:original-expense-3500",
+    "mintverse.transactions": [
+      {
+        "id": "original-expense-3500",
+        "type": "expense",
+        "name": "測試大額支出",
+        "amount": 3500,
+        "category": "餐飲",
+        "date": "2026-12-16",
+        "note": ""
+      }
+    ],
+    "transactions": [
+      {
+        "id": "quest-test-today",
+        "type": "expense",
+        "name": "Quest 今日測試",
+        "amount": 100,
+        "category": "餐飲",
+        "date": "2026-12-17",
+        "note": ""
+      }
+    ],
+    "mintverse.backup.last-export": "2026-12-16T18:07:34.288Z",
+    "mintverse.minty.settings": {
+      "enabled": true,
+      "autonomous": true,
+      "animations": true,
+      "frequency": "normal",
+      "sound": false,
+      "testMode": true
+    },
+    "mintverse.savingsGoals": [],
+    "mintverse.minty.behavior": {
+      "lastAutonomousAt": 1797444408578,
+      "lastGreetingAt": 1797444445059,
+      "recentMessages": [
+        "今天花園看起來很平靜呢～",
+        "我在這裡偷偷幫你看著錢包 😎",
+        "購物車又在誘惑你了齁？",
+        "欸，今天有沒有乖乖記帳？",
+        "欸，今天有沒有乖乖記帳？"
+      ]
+    },
+    "mintverse.quest.state": {
+      "xp": 0,
+      "claimed": [],
+      "claims": {},
+      "unlocked": [
+        "firstStep"
+      ],
+      "bestStreak": 1
+    },
+    "quest": {
+      "xp": 10,
+      "claimed": [
+        "daily_first_transaction_2026-12-17"
+      ],
+      "claims": {
+        "daily_first_transaction_2026-12-17": {
+          "taskId": "daily_first_transaction",
+          "reward": 10,
+          "claimedAt": "2026-12-16T17:54:56.403Z"
+        }
+      },
+      "unlocked": [
+        "firstStep"
+      ],
+      "bestStreak": 1
+    }
+  }
+}

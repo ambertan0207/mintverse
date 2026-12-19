@@ -1,0 +1,12 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { X } from 'lucide-react'
+import type { SavingsGoal } from './types'
+
+type Props = { goal?: SavingsGoal | null; onClose: () => void; onSave: (input: Omit<SavingsGoal, 'id' | 'entries' | 'milestones'>) => void }
+export default function SavingsGoalForm({ goal, onClose, onSave }: Props) {
+  const [form, setForm] = useState({ name: '', targetAmount: 0, savedAmount: 0, targetDate: '', description: '' }); const [error, setError] = useState('')
+  useEffect(() => { if (goal) setForm({ name: goal.name, targetAmount: goal.targetAmount, savedAmount: goal.savedAmount, targetDate: goal.targetDate, description: goal.description }) }, [goal])
+  const set = (key: keyof typeof form, value: string | number) => setForm((current) => ({ ...current, [key]: value }))
+  const submit = (event: FormEvent) => { event.preventDefault(); if (!form.name.trim()) return setError('請輸入目標名稱'); if (form.targetAmount <= 0) return setError('目標金額必須大於 0'); if (form.savedAmount < 0) return setError('目前儲蓄不可小於 0'); if (!form.targetDate) return setError('請選擇目標日期'); setError(''); onSave({ ...form, name: form.name.trim(), description: form.description.trim() }) }
+  return <div className="modal-backdrop" onClick={onClose}><form className="modal" onClick={(event) => event.stopPropagation()} onSubmit={submit}><div className="modal-head"><div><span className="eyebrow">SAVINGS GOAL</span><h2>{goal ? '編輯儲蓄目標' : '新增儲蓄目標'}</h2></div><button type="button" className="icon-button" onClick={onClose} aria-label="關閉"><X size={18} /></button></div><label>目標名稱<input value={form.name} onChange={(event) => set('name', event.target.value)} placeholder="例如：日本旅行基金" autoFocus /></label><div className="form-row"><label>目標金額<input type="number" min="1" value={form.targetAmount || ''} onChange={(event) => set('targetAmount', Number(event.target.value))} /></label><label>目前儲蓄<input type="number" min="0" value={form.savedAmount || ''} onChange={(event) => set('savedAmount', Number(event.target.value))} /></label></div><label>目標日期<input type="date" value={form.targetDate} onChange={(event) => set('targetDate', event.target.value)} /></label><label>目標描述（選填）<input value={form.description} onChange={(event) => set('description', event.target.value)} placeholder="為什麼想完成這個目標？" /></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button modal-submit" type="submit">{goal ? '更新目標' : '儲存目標'}</button></form></div>
+}

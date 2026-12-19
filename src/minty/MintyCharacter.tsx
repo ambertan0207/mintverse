@@ -1,0 +1,5 @@
+import { motion } from 'framer-motion'
+import Minty3D from './Minty3D'
+import type { MintyMood } from './types'
+const faces: Record<MintyMood, string> = { neutral: '', happy: '＾▽＾', excited: '✧▽✧', proud: '⌐■ᴗ■', worried: '◔︵◔', shocked: '⊙▃⊙', angry: 'ಠ益ಠ', thinking: '¬‿¬', caring: '˘︶˘', sad: '╥﹏╥', celebration: '✧▽✧', wave: '＾▽＾' }
+export default function MintyCharacter({ mood = 'neutral', small = false, animations = true, testMode = false, onClick }: { mood?: MintyMood; small?: boolean; animations?: boolean; testMode?: boolean; onClick?: () => void }) { return <button className={`minty-character-widget ${small ? 'small' : ''} mood-${mood}`} onClick={onClick} aria-label="開啟 MINTY"><motion.span className="minty-idle-layer" animate={animations ? { y: [0, -4, 0], rotate: [0, -2, 2, 0] } : undefined} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}><Minty3D mood={mood} small={small} animations={animations} testMode={testMode} /><span className="minty-expression">{faces[mood]}</span></motion.span></button> }
