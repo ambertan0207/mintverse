@@ -5,7 +5,7 @@ import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import * as THREE from 'three'
 import type { MintyMood } from './types'
 
-const MODEL_URL = '/models/minty/MINTY_Character_v6.glb'
+const MODEL_URL = `${import.meta.env.BASE_URL}models/minty/MINTY_Character_v6.glb`
 type Props = { mood: MintyMood; small?: boolean; animations?: boolean; testMode?: boolean }
 type ErrorBoundaryProps = { children: ReactNode; fallback: ReactNode }
 type ErrorBoundaryState = { hasError: boolean }
