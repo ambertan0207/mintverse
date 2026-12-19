@@ -131,7 +131,7 @@ export default function Minty3D({ mood = 'neutral', small = false, animations = 
   return <div className="minty-3d-canvas" style={{ width: size, height: size }}>
     <ModelErrorBoundary fallback={fallback}>
       <Canvas dpr={[1, 1.35]} camera={{ position: [0, 0.05, 3.1], fov: 50 }} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }} fallback={fallback}>
-        <Suspense fallback={fallback}>
+        <Suspense fallback={null}>
           <ambientLight intensity={1.35} />
           <directionalLight position={[2, 3, 4]} intensity={2.2} color="#fff7e6" />
           <directionalLight position={[-3, 1, 2]} intensity={0.75} color="#c5f0d0" />
